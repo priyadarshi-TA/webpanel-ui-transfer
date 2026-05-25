@@ -1,0 +1,620 @@
+@import url("../assets/css/style.css");
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #f1f1f1;
+  --foreground: #101010;
+  --card: #fdfdfd;
+  --card-foreground: #101010;
+  --popover: #ffffff;
+  --popover-foreground: #101010;
+  --primary: #171717;
+  --primary-foreground: #fafafa;
+  --secondary: #fdfdfd;
+  --secondary-foreground: #727272;
+  --muted: #f5f5f5;
+  --muted-foreground: #737373;
+  --accent: #f5f5f5;
+  --accent-foreground: #171717;
+  --destructive: #e7000b;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #a1a1a1;
+  --chart-1: #91c5ff;
+  --chart-2: #3a81f6;
+  --chart-3: #2563ef;
+  --chart-4: #1a4eda;
+  --chart-5: #1f3fad;
+  --sidebar: #f1f1f1;
+  --sidebar-foreground: #727272;
+  --sidebar-primary: #171717;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #fdfdfd;
+  --sidebar-accent-foreground: #101010;
+  --sidebar-border: #a1a1a1;
+  --sidebar-ring: #a1a1a1;
+  --font-sans: Inter, ui-sans-serif, sans-serif, system-ui;
+  --font-serif: Inter, ui-serif, serif;
+  --font-mono: Inter, ui-monospace, monospace;
+  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  --shade-01: #141414;
+  --shade-02: #101010;
+  --shade-03: #060A1D;
+  --shade-04: #222222;
+  --shade-05: #4c4c4c;
+  --shade-06: #727272;
+  --shade-07: #7b7b7b;
+  --shade-08: #e2e2e2;
+  --shade-09: #f1f1f1;
+  --shade-10: #fdfdfd;
+  --shade-11: #292927;
+
+  --backgrounds-surface1: var(--shade-09);
+  --backgrounds-surface2: var(--shade-10);
+  --backgrounds-surface2-overlay: var(--shade-10);
+  --backgrounds-surface3: rgba(241, 241, 241, 0.5);
+  --backgrounds-pop: var(--shade-10);
+  --backgrounds-dark1: var(--shade-03);
+  --backgrounds-dark2: var(--shade-01);
+  --backgrounds-primary: var(--primary-01);
+  --backgrounds-highlight: #f9f9f9;
+  --backgrounds-depth: #f9f9f9;
+  --backgrounds-depth2: #f9f9f9;
+
+  --primary-01: #C1FF9D;
+  --primary-02: #00a656;
+  --primary-03: #ff381c;
+  --primary-04: #7f5fff;
+  --primary-05: #ff9d34;
+  --primary-06: #2a85ff;
+  --primary-07: #009FFF;
+  --primary-08: #00E03D;
+  --purple-01: #1A1438;
+  --purple-02: #251E6D;
+  --secondary-01: #ffbc99;
+  --secondary-02: #cabdff;
+  --secondary-03: #b1e5fc;
+  --secondary-04: #b5e4ca;
+  --secondary-05: #ffd88d;
+
+  --text-primary: var(--shade-02);
+  --text-secondary: var(--shade-06);
+  --text-tertiary: var(--shade-07);
+  --text-light: var(--shade-10);
+  --text-blue: var(--primary-06);
+  --text-blue-100: var(--primary-07);
+  --text-green-01: var(--primary-08);
+  --text-purple: var(--purple-01);
+
+  --stroke-border: var(--shade-10);
+  --stroke-subtle: rgba(123, 123, 123, 0.1);
+  --stroke-focus: var(--primary-01);
+  --stroke-highlight: rgba(123, 123, 123, 0.5);
+  --stroke-stroke2: var(--shade-08);
+
+  --mask-1-stop50: rgba(253, 253, 253, 0);
+  --mask-1-stop100: var(--shade-10);
+  --mask-2-stop1: var(--shade-09);
+  --mask-2-stop2: rgba(241, 241, 241, 0);
+
+  --gradient-menu: rgba(226, 226, 226, 0.5), var(--shade-08);
+  --gradient-card: var(--shade-09), #ebebeb;
+  --box-shadow-depth: 0px 2.15px 0.5px -2px rgba(0, 0, 0, 0.25),
+    0px 24px 24px -16px rgba(8, 8, 8, 0.04),
+    0px 6px 13px 0px rgba(8, 8, 8, 0.03),
+    0px 6px 4px -4px rgba(8, 8, 8, 0.05),
+    0px 5px 1.5px -4px rgba(8, 8, 8, 0.09);
+  --box-shadow-depth-dark-widget: 0px 6px 4px -4px rgba(8, 8, 8, 0.25),
+    0px 6px 13px 0px rgba(8, 8, 8, 0.12),
+    0px 24px 24px -16px rgba(8, 8, 8, 0.08);
+  --box-shadow-depth-toggle: 0px 0px 36px -8px rgba(0, 0, 0, 0.05),
+    0px 6px 4px -4px rgba(8, 8, 8, 0.05),
+    0px 5px 1.5px -4px rgba(8, 8, 8, 0.09);
+  --box-shadow-depth-menu: 0px 6px 4px -4px rgba(8, 8, 8, 0.05),
+    0px 5px 1.5px -4px rgba(8, 8, 8, 0.09);
+  --box-shadow-press-pressing: 0px 1px 2px 1px rgba(18, 18, 18, 0.05) inset;
+  --box-shadow-press-pressing-dark: 0px 2px 4px 1px rgba(18, 18, 18, 0.35) inset;
+  --box-shadow-widget: 0px 5px 1.5px -4px rgba(8, 8, 8, 0.09),
+    0px 6px 4px -4px rgba(8, 8, 8, 0.05);
+  --box-shadow-hover-light: 0px 0px 0px 3px #fff inset;
+  --box-shadow-input-typing: 0px 4px 4px 0px rgba(157, 157, 157, 0.1) inset,
+    0px 0px 0px 3px #fff inset;
+  --box-shadow-dropdown: 0px 0px 10px 0px rgba(0, 0, 0, 0.05),
+    0px 2.15px 0.5px -2px rgba(0, 0, 0, 0.25),
+    0px 24px 24px -16px rgba(8, 8, 8, 0.04),
+    0px 6px 13px 0px rgba(8, 8, 8, 0.03),
+    0px 6px 4px -4px rgba(8, 8, 8, 0.05),
+    0px 5px 1.5px -4px rgba(8, 8, 8, 0.09);
+  --box-shadow-depth-card:
+    0px 6px 13px 0px rgba(0, 0, 0, 0.08),
+    0px 6px 4px -4px rgba(0, 0, 0, 0.10),
+    0px 6px 13px 0px rgba(0, 0, 0, 0.02),
+    0px 5px 1.5px -4px rgba(0, 0, 0, 0.12),
+    0px 2.15px 0.5px -2px rgba(0, 0, 0, 0.15);
+}
+
+.dark {
+  --background: #101010;
+  --foreground: #f1f1f1;
+  --card: #05081A;
+  --card-foreground: #f1f1f1;
+  --popover: #262626;
+  --popover-foreground: #f1f1f1;
+  --primary: #e5e5e5;
+  --primary-foreground: #171717;
+  --secondary: #191919;
+  --secondary-foreground: #7b7b7b;
+  --muted: #262626;
+  --muted-foreground: #a1a1a1;
+  --accent: #404040;
+  --accent-foreground: #fafafa;
+  --destructive: #ff6467;
+  --destructive-foreground: #fafafa;
+  --border: #282828;
+  --input: #343434;
+  --ring: #737373;
+  --chart-1: #91c5ff;
+  --chart-2: #3a81f6;
+  --chart-3: #2563ef;
+  --chart-4: #1a4eda;
+  --chart-5: #1f3fad;
+  --sidebar: #101010;
+  --sidebar-foreground: #FDFDFD99;
+  --sidebar-primary: #1447e6;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #060A1D;
+  --sidebar-accent-foreground: #f1f1f1;
+  --sidebar-border: #282828;
+  --sidebar-ring: #525252;
+  --font-sans: Inter, ui-sans-serif, sans-serif, system-ui;
+  --font-serif: Inter, ui-serif, serif;
+  --font-mono: Inter, ui-monospace, monospace;
+  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
+  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
+  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
+  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
+  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+
+  --backgrounds-surface1: var(--shade-02);
+  --backgrounds-surface2: var(--shade-03);
+  --backgrounds-surface2-overlay: var(--shade-02);
+  --backgrounds-surface3: rgba(16, 16, 16, 0.5);
+  --backgrounds-pop: var(--shade-04);
+  --backgrounds-dark1: var(--shade-08);
+  --backgrounds-dark2: var(--shade-10);
+  --backgrounds-primary: var(--primary-01);
+  --backgrounds-highlight: var(--shade-04);
+  --backgrounds-depth: #1d1d1d;
+  --backgrounds-depth2: rgba(16, 16, 16, 0.5);
+
+  --text-primary: var(--shade-09);
+  --text-secondary: var(--shade-07);
+  --text-tertiary: var(--shade-06);
+  --text-light: var(--shade-01);
+  --text-blue: var(--primary-06);
+  --text-blue-100: var(--primary-07);
+  --text-green-01: var(--primary-08);
+  --text-purple: var(--purple-01);
+  --text-purple-02: var(--purple-02);
+
+  --stroke-border: #272727;
+  --stroke-subtle: #1e1e1e;
+  --stroke-focus: var(--primary-01);
+  --stroke-highlight: rgba(114, 114, 114, 0.5);
+  --stroke-stroke2: #282828;
+
+  --mask-1-stop50: rgba(40, 40, 40, 0);
+  --mask-1-stop100: var(--shade-03);
+  --mask-2-stop1: var(--shade-02);
+  --mask-2-stop2: rgba(27, 27, 27, 0);
+
+  --gradient-menu: rgba(226, 226, 226, 0.025), rgba(226, 226, 226, 0.05);
+  --gradient-card: rgba(241, 241, 241, 0.075), rgba(235, 235, 235, 0.075);
+  --box-shadow-depth: 0px 2.15px 0.5px -2px rgba(0, 0, 0, 0.25),
+    0px 5px 1.5px -4px rgba(8, 8, 8, 0.2),
+    0px 6px 4px -4px rgba(8, 8, 8, 0.16),
+    0px 6px 13px 0px rgba(8, 8, 8, 0.12),
+    0px 24px 24px -16px rgba(8, 8, 8, 0.08),
+    2px 4px 16px 0px rgba(253, 253, 253, 0.05) inset;
+  --box-shadow-depth-toggle: 0px 0px 36px -8px rgba(0, 0, 0, 0.5),
+    0px 2.15px 0.5px -2px rgba(0, 0, 0, 0.25),
+    0px 24px 24px -16px rgba(8, 8, 8, 0.04),
+    0px 6px 13px 0px rgba(8, 8, 8, 0.03),
+    0px 6px 4px -4px rgba(8, 8, 8, 0.05),
+    0px 5px 1.5px -4px rgba(8, 8, 8, 0.09);
+  --box-shadow-widget: 0px 5px 1.5px -4px rgba(8, 8, 8, 0.5),
+    0px 6px 4px -4px rgba(8, 8, 8, 0.05);
+  --box-shadow-input-typing: 0px 4px 4px 0px rgba(18, 18, 18, 0.81) inset,
+    0px 0px 0px 3px rgba(40, 40, 40, 0.1) inset;
+  --box-shadow-dropdown: 0px 16px 48px -4px rgba(0, 0, 0, 0.75),
+    0px 0px 10px 0px rgba(0, 0, 0, 0.5),
+    0px 2.15px 0.5px -2px rgba(0, 0, 0, 0.25),
+    0px 24px 24px -16px rgba(8, 8, 8, 0.04),
+    0px 6px 13px 0px rgba(8, 8, 8, 0.03),
+    0px 6px 4px -4px rgba(8, 8, 8, 0.05),
+    0px 5px 1.5px -4px rgba(8, 8, 8, 0.09);
+  --box-shadow-depth-card: 0px 6px 13px 0px rgba(8, 8, 8, 0.12),
+    0px 6px 4px -4px rgba(8, 8, 8, 0.16),
+    0px 6px 13px 0px rgba(8, 8, 8, 0.03),
+    0px 5px 1.5px -4px rgba(8, 8, 8, 0.2),
+    0px 2.15px 0.5px -2px rgba(0, 0, 0, 0.25);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+
+  --shadow-2xs: var(--shadow-2xs);
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow: var(--shadow);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+  --shadow-2xl: var(--shadow-2xl);
+
+  --color-shade-01: var(--shade-01);
+  --color-shade-02: var(--shade-02);
+  --color-shade-03: var(--shade-03);
+  --color-shade-04: var(--shade-04);
+  --color-shade-05: var(--shade-05);
+  --color-shade-06: var(--shade-06);
+  --color-shade-07: var(--shade-07);
+  --color-shade-08: var(--shade-08);
+  --color-shade-09: var(--shade-09);
+  --color-shade-10: var(--shade-10);
+  --color-shade-11: var(--shade-11);
+
+  --color-b-surface1: var(--backgrounds-surface1);
+  --color-b-surface2: var(--backgrounds-surface2);
+  --color-b-surface2-overlay: var(--backgrounds-surface2-overlay);
+  --color-b-surface3: var(--backgrounds-surface3);
+  --color-b-pop: var(--backgrounds-pop);
+  --color-b-dark1: var(--backgrounds-dark1);
+  --color-b-dark2: var(--backgrounds-dark2);
+  --color-b-primary: var(--backgrounds-primary);
+  --color-b-highlight: var(--backgrounds-highlight);
+  --color-b-depth: var(--backgrounds-depth);
+  --color-b-depth2: var(--backgrounds-depth2);
+
+  --color-t-primary: var(--text-primary);
+  --color-t-secondary: var(--text-secondary);
+  --color-t-tertiary: var(--text-tertiary);
+  --color-t-light: var(--text-light);
+  --color-t-blue: var(--text-blue);
+
+  --color-primary-01: var(--primary-01);
+  --color-primary-02: var(--primary-02);
+  --color-primary-03: var(--primary-03);
+  --color-primary-04: var(--primary-04);
+  --color-primary-05: var(--primary-05);
+  --color-primary-06: var(--primary-06);
+  --color-primary-07: var(--primary-07);
+  --color-green-01: var(--primary-08);
+  --color-t-purple: var(--purple-01);
+  --color-t-purple-02: var(--purple-02);
+  --color-secondary-01: var(--secondary-01);
+  --color-secondary-02: var(--secondary-02);
+  --color-secondary-03: var(--secondary-03);
+  --color-secondary-04: var(--secondary-04);
+  --color-secondary-05: var(--secondary-05);
+
+  --color-s-border: var(--stroke-border);
+  --color-s-subtle: var(--stroke-subtle);
+  --color-s-focus: var(--stroke-focus);
+  --color-s-highlight: var(--stroke-highlight);
+  --color-s-stroke2: var(--stroke-stroke2);
+
+  --color-mask-1-stop50: var(--mask-1-stop50);
+  --color-mask-1-stop100: var(--mask-1-stop100);
+  --color-mask-2-stop1: var(--mask-2-stop1);
+  --color-mask-2-stop2: var(--mask-2-stop2);
+
+  --shadow-depth: var(--box-shadow-depth);
+  --shadow-depth-dark-widget: var(--box-shadow-depth-dark-widget);
+  --shadow-depth-toggle: var(--box-shadow-depth-toggle);
+  --shadow-depth-menu: var(--box-shadow-depth-menu);
+  --shadow-press-pressing: var(--box-shadow-press-pressing);
+  --shadow-press-pressing-dark: var(--box-shadow-press-pressing-dark);
+  --shadow-widget: var(--box-shadow-widget);
+  --shadow-hover-light: var(--box-shadow-hover-light);
+  --shadow-input-typing: var(--box-shadow-input-typing);
+  --shadow-dropdown: var(--box-shadow-dropdown);
+  --shadow-depth-card: var(--box-shadow-depth-card);
+
+  --text-h1: 6rem;
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h1--font-weight: 300;
+  --text-h2: 3.75rem;
+  --text-h2--line-height: 1.25;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 500;
+  --text-h3: 3rem;
+  --text-h3--line-height: 1.25;
+  --text-h3--font-weight: 500;
+  --text-h4: 2rem;
+  --text-h4--line-height: 1.45;
+  --text-h4--letter-spacing: 0.003em;
+  --text-h4--font-weight: 600;
+  --text-h5: 1.5rem;
+  --text-h5--line-height: 1.45;
+  --text-h5--letter-spacing: -0.01em;
+  --text-h5--font-weight: 500;
+  --text-h6: 1.25rem;
+  --text-h6--line-height: 1.45;
+  --text-h6--letter-spacing: -0.01em;
+  --text-h6--font-weight: 600;
+  --text-sub-title-1: 1rem;
+  --text-sub-title-1--line-height: 1.5;
+  --text-sub-title-1--letter-spacing: -0.015em;
+  --text-sub-title-1--font-weight: 600;
+  --text-sub-title-2: 0.875rem;
+  --text-sub-title-2--line-height: 1.55;
+  --text-sub-title-2--letter-spacing: -0.015em;
+  --text-sub-title-2--font-weight: 700;
+  --text-body-1: 1rem;
+  --text-body-1--line-height: 1.5;
+  --text-body-1--letter-spacing: -0.015em;
+  --text-body-2: 0.875rem;
+  --text-body-2--line-height: 1.5;
+  --text-body-2--letter-spacing: -0.025em;
+  --text-button: 0.875rem;
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: -0.015em;
+  --text-button--font-weight: 600;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.6;
+  --text-caption--letter-spacing: -0.02em;
+  --text-overline: 0.625rem;
+  --text-overline--line-height: 1;
+  --text-overline--letter-spacing: 0.02em;
+  --text-overline--font-weight: 500;
+
+}
+
+@layer base {
+
+  button:not(:disabled),
+  [role=button]:not(:disabled) {
+    cursor: pointer
+  }
+
+  * {
+    border-color: var(--border);
+    outline-color: var(--ring);
+    scrollbar-color: var(--sidebar-ring) var(--sidebar-accent);
+  }
+
+  input:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 50px var(--backgrounds-surface2) inset;
+    -webkit-text-fill-color: inherit;
+    color-scheme: light;
+  }
+
+  .dark input:-webkit-autofill {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground text-sm;
+  }
+}
+
+@layer components {
+  .box-hover {
+    @apply absolute inset-0 rounded-[20px] bg-linear-to-b from-shade-09 to-[#ebebeb] before:absolute before:inset-[1.5px] before:bg-b-highlight before:rounded-[18.5px] before:border-[1.5px] before:border-b-surface2 invisible opacity-0 transition-all group-hover:visible group-hover:opacity-100 dark:from-shade-09/[0.075] dark:to-[#ebebeb]/[0.075];
+  }
+
+  .label-green {
+    @apply border border-[#00A656]/15 bg-[#00A656]/5 text-[#00A656];
+  }
+
+  .label-red {
+    @apply border border-[#FF6A55]/15 bg-[#FF6A55]/5 text-[#FF6A55];
+  }
+
+  .label-yellow {
+    @apply border border-[#EF9D0E]/15 bg-[#EF9D0E]/5 text-[#EF9D0E];
+  }
+
+  .label-gray {
+    @apply border border-s-stroke2 bg-b-surface1 text-t-secondary;
+  }
+
+  .tiptap {
+    @apply min-h-48 px-4.5 py-4 outline-none [&_ul]:list-disc [&_ul]:pl-4;
+  }
+
+  .epr-header,
+  .epr-emoji-category-label {
+    @apply !hidden;
+  }
+
+  .epr-emoji-category-content {
+    @apply !py-2.75;
+  }
+
+  .epr-body::-webkit-scrollbar {
+    display: none;
+  }
+
+  .epr-body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* React Select Cutomizations */
+  .rs__control {
+    @apply !rounded-3xl border !border-shade-05 !bg-card px-2.5 py-1 !min-h-12 text-sm flex items-center justify-between gap-2 shadow-none transition-all duration-150 hover:!border-shade-08;
+  }
+
+  .rs__control--is-focused {
+    @apply !border-shade-08 !ring-0;
+  }
+
+  .rs__placeholder {
+    @apply text-t-secondary/50;
+  }
+
+  .rs__value-container {
+    @apply flex items-center gap-2 text-t-primary;
+  }
+
+  .rs__single-value {
+    @apply !text-t-primary;
+  }
+
+  /* Disabled state */
+  .rs__control--is-disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  /* Remove default separator */
+  .rs__indicator-separator {
+    @apply hidden;
+  }
+
+  /* Icon buttons (clear & dropdown) */
+  .rs__indicator {
+    @apply p-1 text-t-secondary/50 hover:text-t-primary transition-colors;
+  }
+
+  /* ---------------- Dropdown / Content ---------------- */
+  .rs__menu {
+    @apply mt-2 !rounded-2xl border !bg-shade-06 !shadow-depth overflow-hidden z-50! animate-in fade-in zoom-in-95;
+  }
+
+  .rs__menu-list {
+    @apply p-1 max-h-60 overflow-y-auto !bg-shade-04;
+  }
+
+  /* Scroll buttons like Radix */
+  .rs__menu-list::before,
+  .rs__menu-list::after {
+    content: "";
+    @apply block h-2;
+  }
+
+  /* ---------------- Options ---------------- */
+  .rs__option {
+    @apply !cursor-pointer rounded-xl px-3 py-2 mb-1 text-sm !text-t-secondary flex items-center gap-2 relative;
+  }
+
+  .rs__option--is-focused {
+    @apply !bg-transparent !text-t-primary;
+  }
+
+  .rs__option--is-selected {
+    @apply !bg-shade-06/10 !text-t-primary rounded-2xl;
+  }
+
+  /* Check icon like Radix (added via ::after) */
+  .rs__option--is-selected::after {
+    content: "✓";
+    @apply absolute right-2 text-sm text-t-primary;
+  }
+
+  /* ---------------- Search Input ---------------- */
+  .rs__input-container {
+    @apply !text-t-primary;
+  }
+
+  .rs__input {
+    @apply !text-t-primary;
+  }
+
+  /* ---------------- Clear button ---------------- */
+  .rs__clear-indicator {
+    @apply text-t-secondary/50 hover:text-destructive;
+  }
+
+  /* ---------------- Dark Mode ---------------- */
+  .dark .rs__control {
+    @apply border-s-stroke2/60;
+  }
+
+  .dark .rs__option--is-focused {
+    @apply bg-white/10;
+  }
+
+  .dark .rs__menu {
+    @apply bg-b-surface2/90 backdrop-blur;
+  }
+
+  .week-scroll {
+    scrollbar-width: none; 
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    cursor: grab;
+  }
+
+  .week-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+  .week-scroll.dragging {
+    cursor: grabbing;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-[#272265] text-foreground;
+  }
+}
